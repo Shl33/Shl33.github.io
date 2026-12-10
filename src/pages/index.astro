@@ -46,7 +46,7 @@ const featured = (await getPublicProjects()).filter(project => project.data.feat
   .hero-context { flex-shrink: 0; }
   .featured-work {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-5);
   }
   .introduction .text-link { margin-top: var(--space-3); }
@@ -110,6 +110,10 @@ const featured = (await getPublicProjects()).filter(project => project.data.feat
   .intro-note {
     margin-top: var(--space-4);
     max-width: var(--reading-width);
+  }
+
+  @media (min-width: 75rem) {
+    .featured-work { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
   @media (max-width: 47.99rem) {

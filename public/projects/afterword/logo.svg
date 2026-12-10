@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <mask id="speech">
+      <rect width="256" height="256" fill="white"/>
+      <rect x="56" y="46" width="117" height="84" rx="31"/>
+      <path d="M80 119v32l37-27Z"/>
+    </mask>
+    <mask id="text">
+      <rect width="256" height="256" fill="white"/>
+      <path d="M120 59v18h18" fill="none" stroke="black" stroke-width="4"/>
+      <rect x="102" y="87" width="28" height="4" rx="2"/>
+      <rect x="102" y="98" width="20" height="4" rx="2"/>
+    </mask>
+  </defs>
+  <g fill="#C4E988">
+    <path mask="url(#speech)" d="M70 232v-52c0-13-35-31-35-80 0-48 34-78 80-78 47 0 79 32 79 77 0 7 17 29 25 40 3 5 0 8-5 8h-18v29c0 13-8 22-21 22h-27v34Z"/>
+    <path mask="url(#text)" d="M94 59h27l17 17v40H94Z"/>
+  </g>
+</svg>

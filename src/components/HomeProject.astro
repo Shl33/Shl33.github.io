@@ -13,6 +13,7 @@ const { project } = Astro.props;
     <div class="project-copy">
       {(project.data.homepageSummary ?? project.data.summary) &&
         <p class="muted">{project.data.homepageSummary ?? project.data.summary}</p>}
+      {project.data.download && <a class="text-link" href={project.data.download} download>Download for Windows</a>}
     </div>
   </div>
 </article>

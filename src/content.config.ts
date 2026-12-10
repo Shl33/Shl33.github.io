@@ -21,6 +21,7 @@ const projects = defineCollection({
   schema: z.object({
     title: text,
     logo: z.string().regex(/^\/projects\/[a-z0-9-]+\/[a-z0-9-]+\.svg$/).optional(),
+    download: z.string().regex(/^\/downloads\/[a-z0-9-]+\/[A-Za-z0-9.-]+\.exe$/).optional(),
     category: text,
     homepageCategory: text.optional(),
     status: z.enum(projectStatuses),
