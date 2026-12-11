@@ -1,0 +1,117 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const project = await getEntry('projects', 'afterword');
+if (!project) throw new Error('Missing Afterword project entry');
+const { Content } = await render(project);
+const { title, summary, category, download, logo } = project.data;
+---
+
+<BaseLayout title="Afterword — SHLEE.CO.UK" description={summary}>
+  <div class="container container--wide page">
+    <nav aria-label="Breadcrumb"><a href="/">SHLEE.CO.UK</a> <span aria-hidden="true">/</span> Afterword</nav>
+    <section class="hero" aria-labelledby="project-title">
+      <div class="intro">
+        <p class="eyebrow muted">{category}</p>
+        <h1 id="project-title">{title}</h1>
+        <p class="summary">{summary}</p>
+        <p class="overview">Watch the words appear during a call, or turn an existing audio or video file into a transcript and timed subtitles. Afterword processes speech on your Windows PC.</p>
+        {download && <a class="download" href={download} download>Download for Windows</a>}
+      </div>
+      {logo && <div class="art"><div class="wave" aria-hidden="true">{Array.from({ length: 39 }, (_, i) => <i style={`--height: ${12 + 65 * Math.abs(Math.sin(i * 0.32) * Math.cos(i * 0.17))}%; --delay: -${(i % 11) / 9}s`}></i>)}</div><img src={logo} alt="" width="256" height="256" /></div>}
+    </section>
+    <div class="guide">
+      <div class="screens">
+        <h2>Inside the studio</h2>
+        {[
+          { file: 'record-live', label: 'Record Live', alt: 'Record Live with Both selected and the Record transcript and Simple recording buttons.' },
+          { file: 'transcribe-file', label: 'Transcribe a file', alt: 'Transcribe a file with Choose file and the Speaker count menu set to Auto.' },
+        ].map(({ file, label, alt }) => (
+          <figure>
+            <a href={`/projects/afterword/${file}.png`} aria-label={`View ${label} screenshot at full size`}>
+              <img src={`/projects/afterword/${file}.png`} width="1260" height="810" loading="lazy" alt={alt} />
+            </a>
+            <figcaption>{label}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <article class="instructions" aria-labelledby="guide-title"><h2 id="guide-title">User guide</h2><Content /></article>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  function openLinkedSection() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }
+  openLinkedSection();
+  window.addEventListener('hashchange', openLinkedSection);
+</script>
+
+<style>
+  .page { flex: 1; display: flex; flex-direction: column; }
+  nav { padding-block: var(--space-4); border-bottom: var(--border-rule); }
+  nav span { color: var(--color-text-muted); margin-inline: var(--space-2); }
+  .hero {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    gap: var(--space-5);
+    padding-block: var(--space-6);
+  }
+  .intro { display: grid; justify-items: start; gap: var(--space-4); }
+  h1 { font-size: clamp(2.6rem, 6.6vw, 7rem); letter-spacing: -0.055em; }
+  .summary { max-width: 34ch; font-size: clamp(1.125rem, 1.8vw, 1.65rem); }
+  .download {
+    margin-top: var(--space-2);
+    padding: 0.75rem 1.25rem;
+    background: #c4e988;
+    color: var(--color-bg);
+    text-decoration: none;
+    font-weight: var(--weight-bold);
+  }
+  .download:hover { background: var(--color-text); }
+  .art { display: grid; place-items: center; aspect-ratio: 1.2; }
+  .art img { width: 60%; }
+  .overview { max-width: 52ch; color: var(--color-text-muted); }
+  .guide {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-6);
+    padding-block: var(--space-6);
+    border-top: var(--border-rule);
+    align-items: start;
+  }
+  .art { position: relative; isolation: isolate; }
+  .wave { position: absolute; inset: 0; display: flex; gap: 1.2%; align-items: center; z-index: -1; pointer-events: none; }
+  .wave i { flex: 1; height: var(--height); background: #c4e988; opacity: .12; border-radius: 1rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .wave i { animation: pulse 2.4s ease-in-out var(--delay) 2 alternate; }
+  }
+  @keyframes pulse { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
+  h1 { font-weight: 700; }
+  .guide h2 { margin-bottom: var(--space-4); font: italic 500 clamp(2rem, 3.5vw, 3.5rem)/1.1 Georgia, serif; letter-spacing: -.035em; }
+  .screens figure + figure { margin-top: var(--space-4); }
+  .screens a { display: block; }
+  figcaption { margin-top: .5rem; color: var(--color-text-muted); }
+  .instructions :global(details) { border-top: var(--border-rule); }
+  .instructions :global(details:last-child) { border-bottom: var(--border-rule); }
+  .instructions :global(summary) { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem .25rem; cursor: pointer; }
+  .instructions :global(summary::-webkit-details-marker) { display: none; }
+  .instructions :global(summary::after) { content: ''; width: .65rem; height: .65rem; flex: none; margin-right: .4rem; border: solid #c4e988; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .instructions :global(details[open] > summary::after) { transform: rotate(225deg); }
+  .instructions :global(summary:hover), .instructions :global(details[open] > summary) { color: #c4e988; }
+  .instructions :global(h3) { font-size: clamp(1.15rem, 2vw, 1.65rem); letter-spacing: -.025em; }
+  .instructions :global(ul), .instructions :global(ol) { padding-left: 1.5em; }
+  .instructions :global(li), .instructions :global(p) { margin-bottom: var(--space-3); }
+  .instructions :global(li::marker) { color: var(--color-accent); }
+  .instructions :global(code) { overflow-wrap: anywhere; }
+  @media (max-width: 48rem) {
+    .hero, .guide { grid-template-columns: 1fr; }
+    .art { aspect-ratio: 2; }
+    .art img { width: 35%; }
+  }
+</style>

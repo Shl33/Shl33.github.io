@@ -9,7 +9,7 @@ const { project } = Astro.props;
 <article class="home-project">
   {project.data.logo && <ProjectLogo src={project.data.logo} />}
   <div class="project-caption">
-    <h3>{project.data.title}</h3>
+    <h3>{project.id === 'afterword' ? <a href="/afterword">{project.data.title}</a> : project.data.title}</h3>
     <div class="project-copy">
       {(project.data.homepageSummary ?? project.data.summary) &&
         <p class="muted">{project.data.homepageSummary ?? project.data.summary}</p>}
