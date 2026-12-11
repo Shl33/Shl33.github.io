@@ -4,12 +4,13 @@ import { type Project } from '../lib/projects';
 
 interface Props { project: Project }
 const { project } = Astro.props;
+const href = project.data.website ?? (project.id === 'afterword' ? '/afterword' : undefined);
 ---
 
 <article class="home-project">
   {project.data.logo && <ProjectLogo src={project.data.logo} />}
   <div class="project-caption">
-    <h3>{project.id === 'afterword' ? <a href="/afterword">{project.data.title}</a> : project.data.title}</h3>
+    <h3>{href ? <a href={href} class:list={[{ "website-link": project.data.website }]}>{project.data.title}</a> : project.data.title}</h3>
     <div class="project-copy">
       {(project.data.homepageSummary ?? project.data.summary) &&
         <p class="muted">{project.data.homepageSummary ?? project.data.summary}</p>}
@@ -19,12 +20,13 @@ const { project } = Astro.props;
 </article>
 
 <style>
-  .home-project { min-width: 0; overflow-wrap: anywhere; }
+  .home-project { position: relative; min-width: 0; overflow-wrap: anywhere; }
   .project-caption {
     display: grid;
     gap: var(--space-4);
     padding-top: var(--space-4);
   }
+  .website-link::after { content: ""; position: absolute; inset: 0; }
   h3 { font-size: var(--text-heading); }
   .project-copy { display: grid; gap: var(--space-3); min-width: 0; }
   .project-copy p { max-width: var(--reading-width); }
