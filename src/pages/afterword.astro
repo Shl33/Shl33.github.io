@@ -17,6 +17,7 @@ const { title, summary, category, download, logo } = project.data;
         <h1 id="project-title">{title}</h1>
         <p class="summary">{summary}</p>
         <p class="overview">Watch the words appear during a call, or turn an existing audio or video file into a transcript and timed subtitles. Afterword processes speech on your Windows PC.</p>
+        <p class="benchmark"><strong>96.22%</strong> word agreement with YouTube’s video transcript in our tests.</p>
         {download && <a class="download" href={download} download>Download for Windows</a>}
       </div>
       {logo && <div class="art"><div class="wave" aria-hidden="true">{Array.from({ length: 39 }, (_, i) => <i style={`--height: ${12 + 65 * Math.abs(Math.sin(i * 0.32) * Math.cos(i * 0.17))}%; --delay: -${(i % 11) / 9}s`}></i>)}</div><img src={logo} alt="" width="256" height="256" /></div>}
@@ -77,6 +78,8 @@ const { title, summary, category, download, logo } = project.data;
   .art { display: grid; place-items: center; aspect-ratio: 1.2; }
   .art img { width: 60%; }
   .overview { max-width: 52ch; color: var(--color-text-muted); }
+  .benchmark { max-width: 36ch; padding-inline-start: var(--space-3); border-inline-start: 2px solid #c4e988; }
+  .benchmark strong { display: block; color: #c4e988; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; letter-spacing: -.045em; }
   .guide {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
